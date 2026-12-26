@@ -1428,7 +1428,7 @@ class DagFileProcessorManager(LoggingMixin):
                 continue
             # Bundle operations can block for minutes; an API-mode Job ends after job_heartbeat_timeout.
             self.heartbeat()
-            if any_refreshed:
+            if any_refreshed and not isinstance(self.selector, _StubSelector):
                 # A previous refresh may have blocked on network I/O for a while. Keep draining parser
                 # output so children don't stall on IPC and finished results are collected promptly.
                 # ponytail: doesn't start new processes here (would race with refresh_changes_source).
